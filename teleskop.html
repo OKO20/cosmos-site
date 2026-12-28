@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Выбор первого телескопа - Мой взгляд на Вселенную</title>
+    <link rel="stylesheet" type="text/css" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="wrapper">
+            <h1>Мой взгляд на Вселенную</h1>
+            <p>Авторский портал о любительской астрономии и исследовании космоса | Дмитриев А.А. гр. 25ИВ1бзи</p>
+        </div>
+    </header>
+    <nav>
+        <div class="wrapper">
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+<li><a href="kalendar.html">Астрокалендарь</a></li>
+<li><a href="kino_knigi.html">Кино и книги</a></li>
+<li><a href="teleskop.html" class="active">Выбор телескопа</a></li>
+<li><a href="neyroseti.html">ИИ и космос</a></li>
+            </ul>
+        </div>
+    </nav>
+    <main>
+        <div class="wrapper">
+            
+<div class="card">
+    <h2>Как выбрать первый телескоп и не разочароваться</h2>
+    <p>Когда начинаешь изучать тему покупки первого телескопа, легко попасться на маркетинговую уловку с надписью «увеличение 600x» на коробке. На самом деле главное в любом приборе - это <strong>апертура</strong> диаметр линзы или зеркала: чем она больше, тем больше света собирает телескоп и тем чётче картинка.</p>
+    <img src="images/4.jpg" width="640" height="380" alt="Сравнительная диаграмма собирающей способности телескопов">
+    <h3>Три базовых совета перед покупкой</h3>
+    <ol>
+        <li><strong>Не гнаться за увеличением:</strong> полезное увеличение телескопа примерно равно его диаметру в миллиметрах, умноженному на 1,5-2. Для трубы 70 мм предел - около 140 крат.</li>
+        <li><strong>Учитывать габариты и вес:</strong> огромный телескоп быстро надоест выносить на улицу, а компактный бинокль или лёгкий рефрактор всегда под рукой.</li>
+        <li><strong>Устойчивая монтировка:</strong> даже хорошая оптика бесполезна на хлипком штативе, который дрожит от любого прикосновения или ветра.</li>
+    </ol>
+    <div class="calc-box">
+        <h3>Интерактивный подборщик оптического прибора</h3>
+        <label for="place">Где планируешь смотреть на небо?</label>
+        <select id="place">
+            <option value="balcony">Городской балкон (Луна и яркие планеты)</option>
+            <option value="country">Загородный выезд (туманности и галактики)</option>
+            <option value="travel">Поездки и прогулки (компактный формат)</option>
+        </select>
+        <label for="budget">Ориентировочный бюджет:</label>
+        <select id="budget">
+            <option value="low">До 15 000 руб.</option>
+            <option value="mid">15 000 – 35 000 руб.</option>
+            <option value="high">Свыше 35 000 руб.</option>
+        </select>
+        <br>
+        <button type="button" onclick="pickTelescope()">Подобрать вариант</button>
+        <div id="calc-output" class="calc-result">Выбери условия и нажми кнопку, чтобы получить рекомендацию.</div>
+    </div>
+</div>
+<script>
+function pickTelescope() {
+    var place = document.getElementById("place").value;
+    var budget = document.getElementById("budget").value;
+    var text = "";
+    if (place === "travel" || budget === "low") {
+        text = "Астрономический бинокль 10x50 на фотоштативе. Широкий обзор, простая настройка и отличный старт для изучения созвездий и Луны.";
+    } else if (place === "balcony" && budget === "mid") {
+        text = "Линзовый рефрактор 90/900 мм на монтировке EQ2. Компактный прибор для балкона с чётким контрастом по Луне, Юпитеру и Сатурну.";
+    } else if (place === "country" && budget === "high") {
+        text = "Зеркальный телескоп Ньютона на монтировке Добсона 200/1200 мм. Максимум апертуры за свои деньги для туманностей и далёких галактик.";
+    } else {
+        text = "Универсальный рефлектор Ньютона 130/650 мм. Лёгкий в перевозке телескоп, который подходит и для планет, и для ярких объектов глубокого космоса.";
+    }
+    document.getElementById("calc-output").innerHTML = "<strong>Рекомендация:</strong> " + text;
+}
+</script>
+
+        </div>
+    </main>
+    <footer>
+        <div class="wrapper">
+            <p>Разработчик сайта: Дмитриев Александр Александрович, студент группы 25ИВ1бзи ПензГТУ, 2026 г.</p>
+            <p>Контактная информация: e-mail: sashka.dmitriev@inbox.ru | г. Пенза</p>
+        </div>
+    </footer>
+</body>
+</html>
